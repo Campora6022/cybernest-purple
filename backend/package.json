@@ -1,0 +1,14 @@
+{
+  "name": "cybernest-0x01-backend",
+  "version": "1.0.0",
+  "description": "Backend REST API pour CyberNest 0x01 \u2014 Securinets ENIT",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

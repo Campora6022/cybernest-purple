@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberNest 0x01 | Securinets ENIT — A place to learn, then fly</title>
+  <meta name="description" content="CyberNest 0x01 — Première édition organisée par Securinets ENIT les 16 & 17 janvier 2027 à l'ENIT. Deux jours d'ateliers pratiques en cybersécurité et mini-compétition." />
+  <link rel="icon" type="image/png" href="assets/cybernest-logo.png" />
+
+  <!-- Typographies — Édition Cyber-Purple & Obsidienne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dynamic-fx.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       ÉCRAN DE CHARGEMENT (3 SECONDES) — EMBLÈME SECURINETS ÉVIDÉ
+       ===================================================================== -->
+  <div class="secu-preloader" id="secuPreloader" role="status" aria-label="Chargement">
+    <div class="preloader-logo-stage">
+      <div class="preloader-glow-aura" aria-hidden="true"></div>
+      <div class="preloader-pulse-ring" aria-hidden="true"></div>
+
+      <div class="preloader-logo-safe-zone">
+        <!-- Emplacement intérieur vide prêt à accueillir votre photo, vidéo ou visuel :
+             Décommentez la balise <img> ci-dessous et indiquez le chemin de votre image -->
+        <div class="preloader-shield-content" id="preloaderShieldSlot">
+          <!-- <img src="assets/votre-photo.jpg" alt="" class="preloader-inner-media" /> -->
+        </div>
+
+        <!-- Emblème Securinets sans texte et avec intérieur du bouclier vide -->
+        <img
+          src="assets/securinets-emblem-hollow.png"
+          alt="Emblème Securinets"
+          class="preloader-logo"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Grille cyber discrète pour les sections suivantes -->
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       NAVBAR FLOTTANTE EN PILULE (STYLE SECURINETS INSAT)
+       ===================================================================== -->
+  <header class="floating-nav-wrap" id="top">
+    <div class="floating-pill-nav">
+      <a href="#top" class="pill-brand" aria-label="CyberNest 0x01 Accueil">
+        <img src="assets/cybernest-logo.png" alt="Logo CyberNest 0x01" class="pill-brand-logo" />
+        <span class="pill-brand-name">CyberNest <span class="text-green">0x01</span></span>
+      </a>
+
+      <nav class="pill-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#bento-concept">Concept</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#programme">Programme</a>
+        <a href="#perimetre">Périmètre</a>
+        <a href="#attestation">Attestation</a>
+      </nav>
+
+      <div class="pill-actions">
+        <div class="api-status" id="apiStatus" title="Statut de connexion Backend">
+          <span class="status-dot"></span>
+          <span class="status-label">SYNC</span>
+        </div>
+        <a href="#inscription" class="pill-cta-btn">
+          <span>S'inscrire</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO PLEIN ÉCRAN (100vh) — ÉPURÉ AVEC GRAND LOGO & SLOGAN
+         ===================================================================== -->
+    <section class="fullscreen-hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="fullscreen-hero-center">
+        <!-- Grand Logo CyberNest 0x01 avec zone de protection -->
+        <div class="hero-logo-safe-zone">
+          <img
+            src="assets/cybernest-logo.png"
+            alt="Logo Officiel CyberNest 0x01"
+            class="hero-large-logo"
+          />
+        </div>
+
+        <h1 class="hero-monumental-title">
+          CyberNest <span class="text-green">0x01</span>
+        </h1>
+
+        <p class="hero-centered-desc">
+          Première édition de cybersécurité organisée par <strong>Securinets ENIT</strong>.
+        </p>
+
+        <p class="hero-slogan-large">
+          « A place to learn, then fly »
+        </p>
+
+        <div class="hero-dual-buttons">
+          <a href="#inscription" class="btn-hero-primary">
+            Réserver ma place
+          </a>
+          <a href="#parcours" class="btn-hero-secondary">
+            Découvrir les parcours
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GRAND COOLDOWN HAUTE VISIBILITÉ — DÉCHIFFREMENT CRYPTOGRAPHIQUE HUD
+         ===================================================================== -->
+    <section class="cooldown-banner-section" id="countdown" aria-label="Compte à rebours officiel avant CyberNest 0x01">
+      <div class="container">
+        <div class="mega-cooldown-panel cyber-decrypt-panel" id="cyberDecryptPanel">
+          <!-- Faisceau scanner laser discret lors de l'arrivée sur la section -->
+          <div class="hud-scan-beam" aria-hidden="true"></div>
+
+          <div class="mega-cd-header">
+            <div class="mega-cd-title-wrap">
+              <span class="cd-pulse-dot"></span>
+              <span class="mega-cd-kicker">COMPTE À REBOURS OFFICIEL // 16 &amp; 17 JANVIER 2027 • ENIT, TUNIS</span>
+            </div>
+            <div class="mega-cd-header-actions">
+              <span class="decrypt-status-pill" id="decryptStatusTag">PRÊT</span>
+              <span class="mega-cd-spots" id="heroLiveRemaining">≈ 100 places disponibles</span>
+              <button
+                type="button"
+                class="decrypt-replay-btn"
+                id="replayDecryptBtn"
+                title="Relancer l'animation de déchiffrement"
+                aria-label="Relancer l'animation de déchiffrement"
+              >
+                ↻ Décrypter
+              </button>
+            </div>
+          </div>
+
+          <div class="mega-cd-grid">
+            <div class="mega-cd-box" data-unit="days">
+              <span class="hud-corner tl" aria-hidden="true"></span>
+              <span class="hud-corner tr" aria-hidden="true"></span>
+              <span class="hud-corner bl" aria-hidden="true"></span>
+              <span class="hud-corner br" aria-hidden="true"></span>
+              <span class="mega-cd-num" id="cdDays">---</span>
+              <span class="mega-cd-unit">JOURS</span>
+            </div>
+
+            <div class="mega-cd-box" data-unit="hours">
+              <span class="hud-corner tl" aria-hidden="true"></span>
+              <span class="hud-corner tr" aria-hidden="true"></span>
+              <span class="hud-corner bl" aria-hidden="true"></span>
+              <span class="hud-corner br" aria-hidden="true"></span>
+              <span class="mega-cd-num" id="cdHours">--</span>
+              <span class="mega-cd-unit">HEURES</span>
+            </div>
+
+            <div class="mega-cd-box" data-unit="minutes">
+              <span class="hud-corner tl" aria-hidden="true"></span>
+              <span class="hud-corner tr" aria-hidden="true"></span>
+              <span class="hud-corner bl" aria-hidden="true"></span>
+              <span class="hud-corner br" aria-hidden="true"></span>
+              <span class="mega-cd-num" id="cdMinutes">--</span>
+              <span class="mega-cd-unit">MINUTES</span>
+            </div>
+
+            <div class="mega-cd-box mega-cd-box-accent" data-unit="seconds">
+              <span class="hud-corner tl" aria-hidden="true"></span>
+              <span class="hud-corner tr" aria-hidden="true"></span>
+              <span class="hud-corner bl" aria-hidden="true"></span>
+              <span class="hud-corner br" aria-hidden="true"></span>
+              <span class="mega-cd-num text-green" id="cdSeconds">--</span>
+              <span class="mega-cd-unit text-green">SECONDES</span>
+              <div class="seconds-pulse-track" aria-hidden="true">
+                <div class="seconds-pulse-bar" id="secondsPulseBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: BENTO ARCHITECTURE — CONCEPT, CONTEXTE & 5 AXES INTERACTIFS -->
+    <section class="section" id="bento-concept">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 // ARCHITECTURE DE L'ÉVÉNEMENT</span>
+          <h2 class="section-title">Un nid pensé pour apprendre, pratiquer et décoller</h2>
+          <p class="section-subtitle">
+            CyberNest 0x01 réunit les membres de Securinets ENIT et les participants externes autour d'une pédagogie progressive et appliquée.
+          </p>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="bento-grid">
+          <article class="bento-card bento-span-7 border-green">
+            <span class="bento-kicker text-green">// VISION &amp; CONCEPT</span>
+            <h3>Pourquoi « CyberNest » ?</h3>
+            <p>
+              Le concept tient en une image : un nid protecteur et exigeant où les nouveaux venus sont accueillis,
+              formés par la manipulation concrète et accompagnés avant de prendre leur envol.
+            </p>
+            <div class="bento-pills">
+              <span class="b-pill">3 parcours calibrés</span>
+              <span class="b-pill">Mini-compétition Jour 2</span>
+              <span class="b-pill">Attestation vérifiable</span>
+              <span class="b-pill">≈ 100 participants</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-5 border-purple">
+            <span class="bento-kicker text-purple">// TIMING POST-EXAMENS</span>
+            <h3>16 &amp; 17 Janvier 2027</h3>
+            <p>
+              Positionné à la mi-année universitaire juste après les examens, l'événement permet aux étudiants
+              d'aborder les ateliers avec des bases théoriques déjà acquises et une disponibilité totale.
+            </p>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <span class="bento-kicker text-green">// PUBLIC CIBLE</span>
+            <h3>Ouvert à tous les profils</h3>
+            <p>
+              Nouveaux venus cherchant des fondations guidées, profils intermédiaires prêts pour des défis avancés,
+              membres Securinets ENIT et participants externes réunis ensemble.
+            </p>
+          </article>
+
+          <article class="bento-card bento-span-8">
+            <div class="axes-header-row">
+              <div>
+                <span class="bento-kicker text-purple">// MATRICE DES 5 OBJECTIFS</span>
+                <h3>Explorez les 5 axes de CyberNest 0x01</h3>
+              </div>
+              <span class="axes-hint">Cliquez sur un axe</span>
+            </div>
+
+            <div class="axes-tabs" role="tablist" aria-label="Les 5 axes de CyberNest 0x01">
+              <button type="button" class="axis-pill active" data-axis="pedagogique">01. Pédagogique</button>
+              <button type="button" class="axis-pill" data-axis="technique">02. Technique</button>
+              <button type="button" class="axis-pill" data-axis="communautaire">03. Communautaire</button>
+              <button type="button" class="axis-pill" data-axis="professionnel">04. Professionnel</button>
+              <button type="button" class="axis-pill" data-axis="perennite">05. Pérennité</button>
+            </div>
+
+            <div class="axis-detail-panel" id="axisDetailPanel">
+              <!-- Populated dynamically by js/main.js -->
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: LES 3 PARCOURS D'ATELIERS PRATIQUES -->
+    <section class="section section-alt" id="parcours">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 // PARCOURS D'ATELIERS PRATIQUES</span>
+          <h2 class="section-title">Trois niveaux, une progression sur mesure</h2>
+          <p class="section-subtitle">
+            Chaque participant sélectionne un parcours unique lors de son inscription. Lorsque la capacité d'un parcours est atteinte, la liste d'attente s'active automatiquement.
+          </p>
+        </div>
+
+        <div class="tracks-grid" id="tracksContainer">
+          <!-- Track 1: Débutant -->
+          <article class="track-card" data-track-id="debutant">
+            <div>
+              <div class="track-top">
+                <span class="track-code">PARCOURS // 01</span>
+                <span class="track-status badge-open" id="badge-debutant">Places disponibles</span>
+              </div>
+              <h3 class="track-title">Débutant</h3>
+              <p class="track-tagline text-green">Fondations accessibles et pratique guidée</p>
+
+              <!-- Difficulty Level Meter -->
+              <div class="level-meter" aria-label="Niveau d'intensité : Progressif">
+                <span class="level-label">Intensité :</span>
+                <div class="level-bars">
+                  <span class="l-bar active-green"></span>
+                  <span class="l-bar"></span>
+                  <span class="l-bar"></span>
+                </div>
+              </div>
+
+              <p class="track-desc">
+                Conçu pour les nouveaux venus en cybersécurité souhaitant acquérir des bases solides
+                grâce à des ateliers pas-à-pas encadrés par nos formateurs.
+              </p>
+            </div>
+
+            <div>
+              <div class="track-capacity">
+                <div class="capacity-labels">
+                  <span>Inscrits confirmés</span>
+                  <strong id="spots-debutant">-- / 40 places</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-green" id="bar-debutant" style="width: 65%"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-block select-track-btn" data-track="debutant">
+                &gt;_ Choisir Débutant
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 2: Passerelle -->
+          <article class="track-card track-featured" data-track-id="passerelle">
+            <div>
+              <div class="track-top">
+                <span class="track-code text-purple">PARCOURS // 02</span>
+                <span class="track-status badge-open" id="badge-passerelle">Places disponibles</span>
+              </div>
+              <h3 class="track-title">Passerelle</h3>
+              <p class="track-tagline text-purple">Montée en puissance graduelle</p>
+
+              <div class="level-meter" aria-label="Niveau d'intensité : Évolutif">
+                <span class="level-label">Intensité :</span>
+                <div class="level-bars">
+                  <span class="l-bar active-purple"></span>
+                  <span class="l-bar active-purple"></span>
+                  <span class="l-bar"></span>
+                </div>
+              </div>
+
+              <p class="track-desc">
+                Démarre en douceur pour consolider vos acquis puis gagne progressivement en difficulté
+                afin de vous préparer aux défis pratiques du second jour.
+              </p>
+            </div>
+
+            <div>
+              <div class="track-capacity">
+                <div class="capacity-labels">
+                  <span>Inscrits confirmés</span>
+                  <strong id="spots-passerelle">-- / 35 places</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-purple" id="bar-passerelle" style="width: 72%"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block select-track-btn" data-track="passerelle">
+                &gt;_ Choisir Passerelle
+              </button>
+            </div>
+          </article>
+
+          <!-- Track 3: Intermédiaire -->
+          <article class="track-card" data-track-id="intermediaire">
+            <div>
+              <div class="track-top">
+                <span class="track-code">PARCOURS // 03</span>
+                <span class="track-status badge-open" id="badge-intermediaire">Places disponibles</span>
+              </div>
+              <h3 class="track-title">Intermédiaire</h3>
+              <p class="track-tagline text-green">Défis pratiques approfondis</p>
+
+              <div class="level-meter" aria-label="Niveau d'intensité : Soutenu">
+                <span class="level-label">Intensité :</span>
+                <div class="level-bars">
+                  <span class="l-bar active-green"></span>
+                  <span class="l-bar active-green"></span>
+                  <span class="l-bar active-green"></span>
+                </div>
+              </div>
+
+              <p class="track-desc">
+                Destiné aux apprenants expérimentés prêts à se confronter à des scénarios techniques
+                poussés et des laboratoires pratiques exigeants.
+              </p>
+            </div>
+
+            <div>
+              <div class="track-capacity">
+                <div class="capacity-labels">
+                  <span>Inscrits confirmés</span>
+                  <strong id="spots-intermediaire">-- / 25 places</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-green" id="bar-intermediaire" style="width: 80%"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-block select-track-btn" data-track="intermediaire">
+                &gt;_ Choisir Intermédiaire
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PROGRAMME PRÉVISIONNEL INTERACTIF (JOUR 1 & JOUR 2 + FILTRES) -->
+    <section class="section" id="programme">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 // AGENDA OFFICIEL</span>
+          <h2 class="section-title">Programme prévisionnel des deux journées</h2>
+          <p class="section-subtitle">
+            Programme indicatif susceptible d'ajustements avant l'événement. Le contenu détaillé des ateliers par parcours sera communiqué ultérieurement.
+          </p>
+        </div>
+
+        <div class="schedule-controls">
+          <div class="schedule-tabs" role="tablist" aria-label="Choisir la journée">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-day="day1" id="tabDay1">
+              <span class="tab-day">JOUR 01</span>
+              <span class="tab-date">Samedi 16 Janvier 2027</span>
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-day="day2" id="tabDay2">
+              <span class="tab-day">JOUR 02</span>
+              <span class="tab-date">Dimanche 17 Janvier 2027</span>
+            </button>
+          </div>
+
+          <div class="schedule-filters" aria-label="Filtrer par type d'activité">
+            <button type="button" class="filter-chip active" data-filter="all">Tout</button>
+            <button type="button" class="filter-chip" data-filter="workshop">Ateliers</button>
+            <button type="button" class="filter-chip" data-filter="highlight">Temps Forts</button>
+            <button type="button" class="filter-chip" data-filter="break">Pauses</button>
+          </div>
+        </div>
+
+        <div class="timeline-container" id="scheduleTimeline">
+          <!-- Rendered dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PÉRIMÈTRE DE L'ÉVÉNEMENT & FAQ -->
+    <section class="section section-alt" id="perimetre">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 // PÉRIMÈTRE &amp; TRANSPARENCE</span>
+          <h2 class="section-title">Ce qui est prévu &amp; informations pratiques</h2>
+          <p class="section-subtitle">
+            Un aperçu clair des éléments inclus dans CyberNest 0x01 et des annonces à venir avant le 16 janvier 2027.
+          </p>
+        </div>
+
+        <div class="perimeter-grid">
+          <div class="perimeter-card p-included">
+            <div class="p-header">
+              <span class="p-badge badge-green">INCLUS DANS CYBERNEST 0x01</span>
+              <h3>Dispositif complet sur 2 jours</h3>
+            </div>
+            <ul class="p-list">
+              <li>Ateliers pratiques répartis en trois parcours (Débutant, Passerelle, Intermédiaire)</li>
+              <li>Mini-compétition le second jour et annonce des gagnants</li>
+              <li>Cérémonies d'ouverture et de clôture à l'ENIT</li>
+              <li>Pauses café et déjeuners partagés chaque jour</li>
+              <li>Pack de bienvenue remis le 16 janvier (dans la limite des disponibilités)</li>
+              <li>Attestation de présence vérifiable publiée sur ce site officiel</li>
+            </ul>
+          </div>
+
+          <div class="perimeter-card p-upcoming">
+            <div class="p-header">
+              <span class="p-badge badge-purple">À COMMUNIQUER ULTÉRIEUREMENT</span>
+              <h3>Annonces officielles à venir</h3>
+            </div>
+            <ul class="p-list p-list-purple">
+              <li>Liste des intervenants et formateurs encadrant chaque parcours</li>
+              <li>Syllabus et contenu technique détaillé des ateliers par niveau</li>
+            </ul>
+
+            <div class="journey-mini-box">
+              <span class="bento-kicker text-green">// PARCOURS PARTICIPANT EN 4 ÉTAPES</span>
+              <div class="mini-steps">
+                <span><strong>01.</strong> Inscription en ligne</span>
+                <span><strong>02.</strong> Choix du parcours</span>
+                <span><strong>03.</strong> Présence à l'ENIT</span>
+                <span><strong>04.</strong> Attestation en ligne</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordéon -->
+        <div class="faq-wrapper">
+          <h3 class="faq-heading">Questions fréquentes</h3>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Qui peut participer à CyberNest 0x01 ?</summary>
+              <p>L'événement accueille conjointement les membres de Securinets ENIT et les participants externes (étudiants ou passionnés souhaitant débuter ou progresser en cybersécurité), dans la limite d'environ 100 places.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Que se passe-t-il si le parcours que je souhaite est complet ?</summary>
+              <p>Chaque parcours dispose d'un quota limité (40 en Débutant, 35 en Passerelle, 25 en Intermédiaire). Dès qu'un parcours atteint sa capacité maximale, le formulaire vous inscrit automatiquement sur la liste d'attente dédiée.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Comment obtenir et vérifier mon attestation de présence ?</summary>
+              <p>Après avoir validé votre présence sur place les 16 &amp; 17 janvier 2027, votre identifiant unique d'attestation est publié sur ce site et vérifiable instantanément dans la section « Portail Attestations » ci-dessous.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INSCRIPTION & PORTAIL DE VÉRIFICATION D'ATTESTATIONS -->
+    <section class="section" id="inscription">
+      <div class="container dual-action-grid">
+        <!-- Formulaire d'Inscription -->
+        <div class="action-panel">
+          <div class="panel-header">
+            <span class="section-kicker text-green">05 // FORMULAIRE D'INSCRIPTION</span>
+            <h3>Rejoindre CyberNest 0x01</h3>
+            <p>Sélectionnez votre profil et votre parcours parmi les ~100 places disponibles.</p>
+          </div>
+
+          <form id="registrationForm" class="cyber-form" novalidate>
+            <div class="form-group">
+              <label for="fullName">Nom &amp; Prénom <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Ex: Youssef Ben Ali" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Adresse Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="etudiant@enit.utm.tn" required />
+              </div>
+              <div class="form-group">
+                <label for="organization">Établissement / Club <span class="req">*</span></label>
+                <input type="text" id="organization" name="organization" placeholder="Ex: ENIT / Securinets" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="participantType">Statut Participant <span class="req">*</span></label>
+                <select id="participantType" name="participantType" required>
+                  <option value="membre_securinets">Membre Securinets ENIT</option>
+                  <option value="externe">Participant Externe</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="trackSelect">Parcours d'ateliers <span class="req">*</span></label>
+                <select id="trackSelect" name="track" required>
+                  <option value="debutant">Parcours 01 — Débutant</option>
+                  <option value="passerelle">Parcours 02 — Passerelle</option>
+                  <option value="intermediaire">Parcours 03 — Intermédiaire</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitRegBtn">
+              <span>&gt;_ Confirmer mon inscription</span>
+            </button>
+
+            <div class="form-feedback" id="regFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Vérificateur d'Attestation de Présence -->
+        <div class="action-panel panel-purple" id="attestation">
+          <div class="panel-header">
+            <span class="section-kicker text-purple">06 // PORTAIL ATTESTATIONS</span>
+            <h3>Vérifier une attestation de présence</h3>
+            <p>
+              Contrôlez en ligne l'authenticité d'une attestation délivrée par Securinets ENIT à l'issue de CyberNest 0x01.
+            </p>
+          </div>
+
+          <form id="certificateForm" class="cyber-form">
+            <div class="form-group">
+              <label for="certCode">Identifiant de l'attestation</label>
+              <div class="input-with-btn">
+                <input type="text" id="certCode" name="certCode" placeholder="Ex: CN01-2027-001" required />
+                <button type="submit" class="btn btn-secondary" id="verifyCertBtn">Vérifier</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="demo-codes">
+            <span>Tester avec :</span>
+            <button type="button" class="code-chip" data-code="CN01-2027-001">CN01-2027-001</button>
+            <button type="button" class="code-chip" data-code="CN01-2027-042">CN01-2027-042</button>
+          </div>
+
+          <div class="cert-result" id="certResult" aria-live="polite">
+            <div class="cert-placeholder">
+              <span class="text-purple">&gt;_</span> Saisissez un identifiant d'attestation pour afficher le certificat vérifié.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logos">
+          <img src="assets/cybernest-logo.png" alt="CyberNest 0x01" class="footer-logo-cn" />
+          <img src="assets/securinets-enit-logo.png" alt="Securinets ENIT" class="footer-logo-se" />
+        </div>
+        <p class="footer-motto">&lt;Hack fast, defend faster.</p>
+        <p class="footer-copy">
+          CyberNest 0x01 — « A place to learn, then fly ».<br />
+          Organisé par <strong>Securinets ENIT</strong> — École Nationale d'Ingénieurs de Tunis.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="#bento-concept">Concept &amp; 5 Axes</a>
+        <a href="#parcours">Les 3 Parcours</a>
+        <a href="#programme">Programme 16 &amp; 17 Janv.</a>
+        <a href="#perimetre">Périmètre &amp; FAQ</a>
+        <a href="#inscription">Inscription en ligne</a>
+        <a href="#attestation">Vérification d'attestation</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Informations Pratiques</h4>
+        <ul>
+          <li><strong>Dates :</strong> 16 &amp; 17 janvier 2027</li>
+          <li><strong>Lieu :</strong> ENIT, Tunis</li>
+          <li><strong>Capacité :</strong> ≈ 100 participants</li>
+          <li><strong>Accueil :</strong> Packs de bienvenue le 16 janv. dès 07:30</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2027 Securinets ENIT — CyberNest 0x01. Tous droits réservés.</span>
+      <span class="text-green">BUILD: V4_TACTICAL_HUD // 0x01</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dynamic-fx.js"></script>
+</body>
+</html>

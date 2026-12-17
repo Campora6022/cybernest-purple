@@ -1,0 +1,377 @@
+/* ==========================================================================
+   CYBERNEST 0x01 — COUCHE D'ANIMATIONS & BACKGROUND DYNAMIQUE (ADDITIVE)
+   Conserve à l'identique la structure et le contenu des 3 vues principales :
+   Hero (#hero), Compte à rebours (#countdown) et Programme (#programme).
+   Thème Cyber-Purple & Obsidienne : #B548E7 | #7B5FE6 | #8426BC | #07050E | #FFFFFF
+   ========================================================================== */
+
+/* 1. Aura ambiante dérivante en arrière-plan */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 42% at 18% 24%, rgba(181, 72, 231, 0.085), transparent 70%),
+    radial-gradient(42% 40% at 84% 72%, rgba(123, 95, 230, 0.095), transparent 70%),
+    radial-gradient(32% 32% at 50% 52%, rgba(181, 72, 231, 0.032), transparent 70%);
+  animation: cnAuraDrift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes cnAuraDrift {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50%  { transform: translate3d(2.2%, 1.8%, 0) scale(1.06); }
+  100% { transform: translate3d(-1.4%, 2.8%, 0) scale(1.02); }
+}
+
+/* 2. Grille cyber existante animée en douceur */
+.cyber-grid-bg {
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(181, 72, 231, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(181, 72, 231, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: cnGridScroll 18s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes cnGridScroll {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 40px 40px, 40px 40px; }
+}
+
+/* 3. Canvas réseau cyber + micro-glyphes hexadécimaux */
+.cyber-matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.68;
+}
+
+/* 4. Faisceau de balayage HUD vertical ultra-discret */
+.cn-ambient-scanline {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 140px;
+  top: -160px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(181, 72, 231, 0.04) 55%,
+    rgba(123, 95, 230, 0.028) 80%,
+    transparent 100%
+  );
+  animation: cnScanSweep 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cnScanSweep {
+  0%   { transform: translateY(-10vh); opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 0.7; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+
+/* 5. Barre de progression de lecture (au-dessus de la navbar flottante) */
+.cn-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 1050;
+  pointer-events: none;
+  background: linear-gradient(90deg, #7B5FE6 0%, #B548E7 100%);
+  box-shadow: 0 0 10px rgba(181, 72, 231, 0.75);
+  transition: width 80ms linear;
+}
+
+/* 6. Empilement propre : le fond animé reste DERRIÈRE le texte et les cartes */
+.fullscreen-hero-center,
+.cooldown-banner-section > .container,
+.section > .container,
+.footer > .container {
+  position: relative;
+  z-index: 3;
+}
+
+/* Transparence calibrée des fonds de section pour révéler l'animation globale */
+.cooldown-banner-section {
+  position: relative;
+  z-index: auto;
+  background-color: rgba(7, 5, 14, 0.25);
+}
+
+.section-alt {
+  background-color: rgba(20, 7, 27, 0.58);
+}
+
+.footer {
+  background-color: rgba(10, 7, 18, 0.78);
+}
+
+/* ---------------- HERO DYNAMIQUE (layout identique à la capture 1) ---------------- */
+.hero-backdrop {
+  opacity: 0.82;
+  transition: transform 280ms ease-out;
+  will-change: transform;
+}
+
+.hero-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 5, 14, 0.48) 0%,
+    rgba(7, 5, 14, 0.56) 65%,
+    rgba(7, 5, 14, 0.84) 100%
+  );
+}
+
+.hero-large-logo {
+  animation: cnLogoFloat 5.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(181, 72, 231, 0.26));
+  will-change: transform;
+}
+
+@keyframes cnLogoFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+.hero-slogan-large {
+  animation: cnSloganGlow 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes cnSloganGlow {
+  0%   { text-shadow: 0 0 8px rgba(181, 72, 231, 0.22); }
+  100% { text-shadow: 0 0 22px rgba(181, 72, 231, 0.56); }
+}
+
+/* Reflet lumineux discret sur les boutons d'action principaux */
+.btn-hero-primary,
+.pill-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-hero-primary::after,
+.pill-cta-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -135%;
+  width: 58%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: cnBtnSheen 5.2s ease-in-out infinite;
+}
+
+@keyframes cnBtnSheen {
+  0%, 62%  { left: -135%; }
+  84%, 100%{ left: 165%; }
+}
+
+.btn-hero-secondary {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.btn-hero-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(181, 72, 231, 0.72);
+  box-shadow: 0 0 18px rgba(181, 72, 231, 0.18);
+}
+
+/* ---------------- COMPTE À REBOURS HUD (layout identique à la capture 2) ---------------- */
+#cyberDecryptPanel {
+  animation: cnPanelBreath 6s ease-in-out infinite alternate;
+}
+
+@keyframes cnPanelBreath {
+  0% {
+    box-shadow:
+      0 0 28px rgba(181, 72, 231, 0.10),
+      inset 0 0 32px rgba(123, 95, 230, 0.06);
+  }
+  100% {
+    box-shadow:
+      0 0 44px rgba(181, 72, 231, 0.19),
+      inset 0 0 46px rgba(123, 95, 230, 0.12);
+  }
+}
+
+.cd-pulse-dot {
+  animation: pulseDot 1.4s infinite ease-in-out, cnRadarPing 1.9s ease-out infinite;
+}
+
+@keyframes cnRadarPing {
+  0%   { box-shadow: 0 0 0 0 rgba(181, 72, 231, 0.72); }
+  70%  { box-shadow: 0 0 0 10px rgba(181, 72, 231, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(181, 72, 231, 0); }
+}
+
+/* Halo directionnel subtil au survol des cartes HUD */
+.mega-cd-box::before,
+.bento-card::before,
+.track-card::before,
+.perimeter-card::before,
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--cn-mx, 50%) var(--cn-my, 50%),
+    rgba(181, 72, 231, 0.12),
+    transparent 65%
+  );
+  transition: opacity 240ms ease;
+}
+
+.track-featured::before,
+.timeline-item.type-highlight::before {
+  background: radial-gradient(
+    280px circle at var(--cn-mx, 50%) var(--cn-my, 50%),
+    rgba(123, 95, 230, 0.16),
+    transparent 65%
+  );
+}
+
+.bento-card,
+.track-card,
+.perimeter-card,
+.timeline-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.mega-cd-box:hover::before,
+.bento-card:hover::before,
+.track-card:hover::before,
+.perimeter-card:hover::before,
+.timeline-item:hover::before {
+  opacity: 1;
+}
+
+.mega-cd-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(181, 72, 231, 0.55);
+  box-shadow: 0 10px 26px rgba(7, 5, 14, 0.45), 0 0 18px rgba(181, 72, 231, 0.15);
+}
+
+/* ---------------- PROGRAMME & SECTIONS (layout identique à la capture 3) ---------------- */
+.cn-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.cn-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cascade fluide sur les créneaux du Programme à chaque changement de jour/filtre */
+#scheduleTimeline > .timeline-item {
+  animation: cnSlotSlideIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--cn-delay, 0ms);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+#scheduleTimeline > .timeline-item:hover {
+  transform: translateX(6px);
+  box-shadow: 0 8px 24px rgba(7, 5, 14, 0.42), 0 0 14px rgba(181, 72, 231, 0.08);
+}
+
+#scheduleTimeline > .timeline-item.type-highlight:hover {
+  box-shadow: 0 8px 24px rgba(7, 5, 14, 0.42), 0 0 18px rgba(123, 95, 230, 0.18);
+}
+
+@keyframes cnSlotSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Micro-lift sur les cartes des autres sections */
+.bento-card,
+.track-card,
+.perimeter-card,
+.action-panel {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.bento-card:hover,
+.track-card:hover,
+.perimeter-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(7, 5, 14, 0.45), 0 0 22px rgba(181, 72, 231, 0.09);
+}
+
+.track-featured:hover {
+  box-shadow: 0 14px 32px rgba(7, 5, 14, 0.45), 0 0 24px rgba(123, 95, 230, 0.16);
+}
+
+/* ---------------- ACCESSIBILITÉ (mouvements réduits) ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-matrix-canvas,
+  .cn-ambient-scanline {
+    display: none !important;
+  }
+  body::before,
+  .cyber-grid-bg,
+  .hero-large-logo,
+  .hero-slogan-large,
+  .btn-hero-primary::after,
+  .pill-cta-btn::after,
+  #cyberDecryptPanel,
+  .cd-pulse-dot,
+  #scheduleTimeline > .timeline-item {
+    animation: none !important;
+  }
+  .cn-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* Intensification subtile de l'aura Cyber-Purple & indigo */
+body::before {
+  background:
+    radial-gradient(48% 42% at 18% 22%, rgba(132, 38, 188, 0.16), transparent 70%),
+    radial-gradient(44% 40% at 84% 72%, rgba(181, 72, 231, 0.14), transparent 70%),
+    radial-gradient(34% 34% at 50% 50%, rgba(77, 87, 156, 0.11), transparent 70%);
+}
+
+.cn-scroll-progress {
+  background: linear-gradient(90deg, #621D9C 0%, #B548E7 60%, #A55FCD 100%);
+  box-shadow: 0 0 12px rgba(181, 72, 231, 0.78);
+}
+
+.hero-large-logo {
+  filter: drop-shadow(0 0 28px rgba(181, 72, 231, 0.38));
+}

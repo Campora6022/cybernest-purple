@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "🎨 Frontend (Version 4 HUD)",
+      "path": "frontend"
+    },
+    {
+      "name": "⚙️ Backend (API Node.js)",
+      "path": "backend"
+    },
+    {
+      "name": "📁 Projet Complet (Root)",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "liveServer.settings.root": "/frontend",
+    "liveServer.settings.port": 5500,
+    "files.exclude": {
+      "**/node_modules": true
+    }
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🚀 Démarrer Backend API (Node.js)",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:⚙️ Backend (API Node.js)}/src/server.js",
+        "cwd": "${workspaceFolder:⚙️ Backend (API Node.js)}",
+        "console": "integratedTerminal",
+        "env": {
+          "PORT": "5000"
+        }
+      }
+    ]
+  }
+}
